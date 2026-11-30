@@ -1,53 +1,63 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.20:0',
+  version: '0.1.21:0',
   releaseNotes: {
-    en_US: `The guardian now stops selling new seats while its own consensus is slow. It measures how long its seats take to order consensus items, and when the 6-hour average is over 5 seconds, the Health page shows the Consensus speed check as failing and no new seats are sold. Running seats are not affected, and this does not count against uptime.
+    en_US: `Each guardian seat now runs Fedimint 0.13.1-fedi1, up from 0.12. Your seats update their data on their first start, and they keep working with guardians that are still on older versions.
 
-On a btrfs drive, which StartOS uses, the guardian now reserves 160 GB of disk per new seat instead of 80 GB, because btrfs wears SSDs faster. Seats that are already running are not affected.
+You can now take your earnings as ecash. On the Payouts page, every balance has one Withdraw button, where you choose Lightning or ecash. Ecash comes as one QR code for the whole balance, which you scan with the Fedi app. The page also lists payouts in progress and your payout history, and a Lightning payout shows as sent only once it has arrived. Fedi can switch ecash payouts off remotely if it ever needs to.
 
-It also fixes a memory leak that made some guardians use more and more memory over time, and it retries joining a payment federation that failed instead of waiting for a restart.
+Federations with nothing to do can now use much less internet data. When Fedi turns this on, an idle seat slows down its consensus rounds, which cut idle data use by about 16 times in testing.
 
-There are no configuration changes. The guardian adds one database table on its first start, and you do not need to do anything.
+It also fixes a rare problem where a seat stopped keeping up with its federation at the end of a consensus session until the guardian was restarted.
 
-Image commit: d5bb8092b8f8717cc4ef65f7bd7a201ebc0dce91. Fedimint: 0.12.0-fedi30.`,
-    es_ES: `El guardian deja ahora de vender puestos nuevos mientras su propio consenso va lento. Mide cuánto tardan sus puestos en ordenar los elementos de consenso y, cuando la media de 6 horas supera los 5 segundos, la página Health muestra la comprobación Consensus speed como fallida y no se venden puestos nuevos. Los puestos en marcha no se ven afectados, y esto no cuenta en contra del uptime.
+There are no configuration changes. The guardian updates its payout records on its first start, and you do not need to do anything. After this update, the guardian cannot go back to 0.1.20.
 
-En un disco btrfs, el que usa StartOS, el guardian reserva ahora 160 GB de disco por puesto nuevo en lugar de 80 GB, porque btrfs desgasta los SSD más rápido. Los puestos que ya están en marcha no se ven afectados.
+Image commit: d79450165b4f370684ded25797d70cc54bb3ce95. Fedimint: 0.13.1-fedi1.`,
+    es_ES: `Cada puesto de guardian ejecuta ahora Fedimint 0.13.1-fedi1, en lugar de 0.12. Tus puestos actualizan sus datos en su primer arranque y siguen funcionando con guardians que aún usan versiones anteriores.
 
-También corrige una fuga de memoria que hacía que algunos guardians usaran cada vez más memoria, y reintenta unirse a una federación de pagos que falló en lugar de esperar a un reinicio.
+Ahora puedes cobrar tus ganancias en ecash. En la página Payouts, cada saldo tiene un único botón Withdraw, donde eliges Lightning o ecash. El ecash llega como un solo código QR por todo el saldo, que escaneas con la app Fedi. La página también muestra los pagos en curso y tu historial de pagos, y un pago Lightning aparece como enviado solo cuando ha llegado. Fedi puede desactivar los pagos en ecash a distancia si alguna vez lo necesita.
 
-No hay cambios de configuración. El guardian añade una tabla a su base de datos en el primer arranque, y no necesitas hacer nada.
+Las federaciones sin actividad pueden usar ahora muchos menos datos de internet. Cuando Fedi lo activa, un puesto inactivo ralentiza sus rondas de consenso, lo que en pruebas redujo unas 16 veces los datos usados en reposo.
 
-Commit de la imagen: d5bb8092b8f8717cc4ef65f7bd7a201ebc0dce91. Fedimint: 0.12.0-fedi30.`,
-    de_DE: `Der Guardian verkauft jetzt keine neuen Plätze mehr, solange sein eigener Konsens langsam ist. Er misst, wie lange seine Plätze brauchen, um Konsenselemente zu ordnen, und wenn der 6-Stunden-Durchschnitt über 5 Sekunden liegt, zeigt die Seite Health die Prüfung Consensus speed als fehlgeschlagen und es werden keine neuen Plätze verkauft. Laufende Plätze sind nicht betroffen, und das zählt nicht gegen die Uptime.
+También corrige un problema poco frecuente por el que un puesto dejaba de seguir a su federación al final de una sesión de consenso hasta que se reiniciaba el guardian.
 
-Auf einem btrfs-Laufwerk, wie es StartOS verwendet, reserviert der Guardian jetzt 160 GB Speicher pro neuem Platz statt 80 GB, weil btrfs SSDs schneller abnutzt. Bereits laufende Plätze sind nicht betroffen.
+No hay cambios de configuración. El guardian actualiza sus registros de pagos en el primer arranque, y no necesitas hacer nada. Después de esta actualización, el guardian no puede volver a 0.1.20.
 
-Außerdem behebt die Version ein Speicherleck, durch das manche Guardians mit der Zeit immer mehr Arbeitsspeicher belegten, und sie versucht den Beitritt zu einer Zahlungsföderation erneut, wenn er fehlgeschlagen ist, statt auf einen Neustart zu warten.
+Commit de la imagen: d79450165b4f370684ded25797d70cc54bb3ce95. Fedimint: 0.13.1-fedi1.`,
+    de_DE: `Jeder Guardian-Platz läuft jetzt mit Fedimint 0.13.1-fedi1 statt 0.12. Deine Plätze aktualisieren ihre Daten beim ersten Start und arbeiten weiter mit Guardians zusammen, die noch ältere Versionen verwenden.
 
-Es gibt keine Konfigurationsänderungen. Der Guardian legt beim ersten Start eine Datenbanktabelle an, und du musst nichts tun.
+Du kannst deine Einnahmen jetzt als Ecash auszahlen lassen. Auf der Seite Payouts hat jedes Guthaben einen einzigen Withdraw-Button, über den du Lightning oder Ecash wählst. Ecash kommt als ein QR-Code für das ganze Guthaben, den du mit der Fedi-App scannst. Die Seite zeigt außerdem laufende Auszahlungen und deinen Auszahlungsverlauf, und eine Lightning-Auszahlung gilt erst als gesendet, wenn sie angekommen ist. Fedi kann Ecash-Auszahlungen bei Bedarf aus der Ferne abschalten.
 
-Image-Commit: d5bb8092b8f8717cc4ef65f7bd7a201ebc0dce91. Fedimint: 0.12.0-fedi30.`,
-    pl_PL: `Guardian przestaje teraz sprzedawać nowe miejsca, gdy jego własny konsensus działa wolno. Mierzy, ile czasu jego miejscom zajmuje porządkowanie elementów konsensusu, a gdy średnia z 6 godzin przekracza 5 sekund, strona Health pokazuje test Consensus speed jako nieudany i nowe miejsca nie są sprzedawane. Działające miejsca nie są tym objęte, a nie wpływa to na uptime.
+Föderationen ohne Aktivität können jetzt viel weniger Internetdaten verbrauchen. Wenn Fedi das einschaltet, verlangsamt ein untätiger Platz seine Konsensrunden, was den Datenverbrauch im Leerlauf in Tests auf etwa ein Sechzehntel senkte.
 
-Na dysku btrfs, którego używa StartOS, guardian rezerwuje teraz 160 GB miejsca na każde nowe miejsce zamiast 80 GB, ponieważ btrfs szybciej zużywa dyski SSD. Już działające miejsca nie są tym objęte.
+Außerdem behebt die Version ein seltenes Problem, bei dem ein Platz am Ende einer Konsenssitzung nicht mehr mit seiner Föderation Schritt hielt, bis der Guardian neu gestartet wurde.
 
-Wydanie naprawia też wyciek pamięci, przez który niektóre guardiany z czasem zużywały coraz więcej pamięci, a nieudane dołączenie do federacji płatności jest ponawiane zamiast czekać na ponowne uruchomienie.
+Es gibt keine Konfigurationsänderungen. Der Guardian aktualisiert beim ersten Start seine Auszahlungsdaten, und du musst nichts tun. Nach diesem Update kann der Guardian nicht mehr zu 0.1.20 zurückkehren.
 
-Nie ma zmian w konfiguracji. Przy pierwszym uruchomieniu guardian dodaje jedną tabelę do bazy danych i nie musisz nic robić.
+Image-Commit: d79450165b4f370684ded25797d70cc54bb3ce95. Fedimint: 0.13.1-fedi1.`,
+    pl_PL: `Każde miejsce guardiana działa teraz na Fedimint 0.13.1-fedi1 zamiast 0.12. Twoje miejsca aktualizują swoje dane przy pierwszym uruchomieniu i nadal współpracują z guardianami, którzy używają jeszcze starszych wersji.
 
-Commit obrazu: d5bb8092b8f8717cc4ef65f7bd7a201ebc0dce91. Fedimint: 0.12.0-fedi30.`,
-    fr_FR: `Le guardian arrête désormais de vendre de nouvelles places tant que son propre consensus est lent. Il mesure le temps que mettent ses places à ordonner les éléments de consensus et, quand la moyenne sur 6 heures dépasse 5 secondes, la page Health affiche la vérification Consensus speed en échec et aucune nouvelle place n’est vendue. Les places en service ne sont pas concernées, et cela ne compte pas contre l’uptime.
+Możesz teraz wypłacać swoje zarobki w ecash. Na stronie Payouts każde saldo ma jeden przycisk Withdraw, w którym wybierasz Lightning lub ecash. Ecash pojawia się jako jeden kod QR na całe saldo, który skanujesz aplikacją Fedi. Strona pokazuje też wypłaty w toku i historię wypłat, a wypłata Lightning jest oznaczana jako wysłana dopiero wtedy, gdy dotrze. Fedi może w razie potrzeby zdalnie wyłączyć wypłaty w ecash.
 
-Sur un disque btrfs, celui qu’utilise StartOS, le guardian réserve maintenant 160 Go de disque par nouvelle place au lieu de 80 Go, car btrfs use les SSD plus vite. Les places déjà en service ne sont pas concernées.
+Federacje bez aktywności mogą teraz zużywać znacznie mniej danych internetowych. Gdy Fedi to włączy, bezczynne miejsce spowalnia swoje rundy konsensusu, co w testach zmniejszyło zużycie danych w bezczynności około 16 razy.
 
-Cette version corrige aussi une fuite de mémoire qui faisait consommer de plus en plus de mémoire à certains guardians, et elle réessaie de rejoindre une fédération de paiement en cas d’échec au lieu d’attendre un redémarrage.
+Wydanie naprawia też rzadki problem, przez który miejsce na końcu sesji konsensusu przestawało nadążać za swoją federacją aż do ponownego uruchomienia guardiana.
 
-Il n’y a aucun changement de configuration. Le guardian ajoute une table à sa base de données au premier démarrage, et vous n’avez rien à faire.
+Nie ma zmian w konfiguracji. Przy pierwszym uruchomieniu guardian aktualizuje swoje zapisy wypłat i nie musisz nic robić. Po tej aktualizacji guardian nie może wrócić do wersji 0.1.20.
 
-Commit de l’image : d5bb8092b8f8717cc4ef65f7bd7a201ebc0dce91. Fedimint : 0.12.0-fedi30.`,
+Commit obrazu: d79450165b4f370684ded25797d70cc54bb3ce95. Fedimint: 0.13.1-fedi1.`,
+    fr_FR: `Chaque place de guardian fonctionne désormais avec Fedimint 0.13.1-fedi1 au lieu de 0.12. Vos places mettent à jour leurs données au premier démarrage et continuent de fonctionner avec des guardians encore sur des versions plus anciennes.
+
+Vous pouvez maintenant retirer vos gains en ecash. Sur la page Payouts, chaque solde a un seul bouton Withdraw, où vous choisissez Lightning ou ecash. L’ecash arrive sous la forme d’un seul code QR pour tout le solde, que vous scannez avec l’application Fedi. La page affiche aussi les paiements en cours et votre historique de paiements, et un paiement Lightning n’apparaît comme envoyé qu’une fois arrivé. Fedi peut désactiver les paiements en ecash à distance si nécessaire.
+
+Les fédérations sans activité peuvent maintenant utiliser beaucoup moins de données internet. Quand Fedi l’active, une place inactive ralentit ses tours de consensus, ce qui a divisé par environ 16 les données utilisées au repos lors des tests.
+
+Cette version corrige aussi un problème rare où une place cessait de suivre sa fédération à la fin d’une session de consensus jusqu’au redémarrage du guardian.
+
+Il n’y a aucun changement de configuration. Le guardian met à jour ses enregistrements de paiements au premier démarrage, et vous n’avez rien à faire. Après cette mise à jour, le guardian ne peut plus revenir à 0.1.20.
+
+Commit de l’image : d79450165b4f370684ded25797d70cc54bb3ce95. Fedimint : 0.13.1-fedi1.`,
   },
   migrations: {
     up: async ({ effects }) => {},
