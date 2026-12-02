@@ -1,5 +1,5 @@
 # StartOS and the guardian's user lookup need these files in the minimal Nix image.
-FROM ghcr.io/fedibtc/manifold-fman:d79450165b4f370684ded25797d70cc54bb3ce95@sha256:c48a1129015e3792f8d7bee764ff889df8f2304383c2cfde5adef1b5afbcde2f AS upstream
+FROM ghcr.io/fedibtc/manifold-fman:cce6c56bb9cbf6d3dfa082b3f6be278ea9cf59e0@sha256:aa8d2ed852ad739a6d2ed62126b3e5568ae803ecc014a1730751c052964fd251 AS upstream
 
 # Re-create the image from one filesystem copy. The upstream Nix layers store
 # absolute paths (`/nix/...`), and start-cli 2.4.0 refuses those when it packs
