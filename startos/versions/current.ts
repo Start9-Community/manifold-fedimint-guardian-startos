@@ -1,23 +1,43 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.25:0',
+  version: '0.1.26:0',
   releaseNotes: {
-    en_US: `The guardian now connects to other guardians and to Fedi apps through relays run by Fedimint instead of public third-party relays. There are no configuration changes, and you do not need to do anything.
+    en_US: `The guardian now uses one name for each relay run by Fedimint. This fixes a problem that could stall setup of a new federation.
 
-Image commit: 7700bb39dce27394e3db191f37417825e6e36a60. Fedimint: 0.13.1-fedi3.4.`,
-    es_ES: `El guardian ahora se conecta con los demás guardians y con las apps de Fedi a través de relays operados por Fedimint, en lugar de relays públicos de terceros. No hay cambios de configuración y no necesitas hacer nada.
+If your guardian isn’t verified, the new Get verified page shows how verification works and estimates what your open seats could earn.
 
-Commit de la imagen: 7700bb39dce27394e3db191f37417825e6e36a60. Fedimint: 0.13.1-fedi3.4.`,
-    de_DE: `Der Guardian verbindet sich jetzt über von Fedimint betriebene Relays mit anderen Guardians und mit Fedi-Apps statt über öffentliche Relays Dritter. Es gibt keine Konfigurationsänderungen, und du musst nichts tun.
+No settings need to change. The database update is one-way: after updating, you can’t go back to an earlier version.
 
-Image-Commit: 7700bb39dce27394e3db191f37417825e6e36a60. Fedimint: 0.13.1-fedi3.4.`,
-    pl_PL: `Guardian łączy się teraz z innymi guardianami i z aplikacjami Fedi przez relaye prowadzone przez Fedimint zamiast przez publiczne relaye stron trzecich. Nie ma zmian w konfiguracji i nie musisz nic robić.
+Image commit: 930ba4abcf8bc6936d4075e977ad9087291a2326. Fedimint: 0.13.1-fedi3.5.`,
+    es_ES: `El guardian ahora usa un solo nombre para cada relay operado por Fedimint. Esto corrige un problema que podía bloquear la creación de una federación.
 
-Commit obrazu: 7700bb39dce27394e3db191f37417825e6e36a60. Fedimint: 0.13.1-fedi3.4.`,
-    fr_FR: `Le guardian se connecte désormais aux autres guardians et aux apps Fedi via des relais gérés par Fedimint, au lieu de relais publics tiers. Il n’y a aucun changement de configuration, et vous n’avez rien à faire.
+Si tu guardian no está verificado, la nueva página Get verified explica cómo funciona la verificación y muestra una estimación de lo que podrías ganar con tus puestos disponibles.
 
-Commit de l’image : 7700bb39dce27394e3db191f37417825e6e36a60. Fedimint : 0.13.1-fedi3.4.`,
+No necesitas cambiar la configuración. La actualización de la base de datos es irreversible: una vez que actualices, no podrás volver a una versión anterior.
+
+Commit de la imagen: 930ba4abcf8bc6936d4075e977ad9087291a2326. Fedimint: 0.13.1-fedi3.5.`,
+    de_DE: `Der Guardian verwendet jetzt für jedes von Fedimint betriebene Relay nur einen Namen. Damit ist ein Problem behoben, durch das die Einrichtung einer neuen Föderation stecken bleiben konnte.
+
+Wenn dein Guardian nicht verifiziert ist, erklärt die neue Seite „Get verified“, wie die Verifizierung funktioniert und wie viel du mit deinen freien Plätzen voraussichtlich verdienen könntest.
+
+Du musst keine Einstellungen ändern. Das Datenbankupdate lässt sich nicht rückgängig machen: Danach kannst du nicht zu einer früheren Version zurückkehren.
+
+Image-Commit: 930ba4abcf8bc6936d4075e977ad9087291a2326. Fedimint: 0.13.1-fedi3.5.`,
+    pl_PL: `Guardian używa teraz tylko jednej nazwy dla każdego serwera przekaźnikowego obsługiwanego przez Fedimint. Rozwiązuje to problem, który mógł blokować tworzenie nowej federacji.
+
+Jeśli Twój guardian nie jest zweryfikowany, na nowej stronie „Get verified” znajdziesz opis procesu weryfikacji i szacunkowe zarobki z wolnych miejsc.
+
+Nie musisz zmieniać żadnych ustawień. Aktualizacja bazy danych jest nieodwracalna: po aktualizacji nie można wrócić do wcześniejszej wersji.
+
+Commit obrazu: 930ba4abcf8bc6936d4075e977ad9087291a2326. Fedimint: 0.13.1-fedi3.5.`,
+    fr_FR: `Le guardian utilise désormais un seul nom pour chaque relais géré par Fedimint. Cela corrige un problème qui pouvait bloquer la création d’une fédération.
+
+Si votre guardian n’est pas vérifié, la nouvelle page « Get verified » explique la procédure de vérification et indique ce que vos places disponibles pourraient vous rapporter.
+
+Vous n’avez aucun réglage à modifier. La mise à jour de la base de données est irréversible : après la mise à jour, vous ne pourrez plus revenir à une version antérieure.
+
+Commit de l’image : 930ba4abcf8bc6936d4075e977ad9087291a2326. Fedimint : 0.13.1-fedi3.5.`,
   },
   migrations: {
     up: async ({ effects }) => {},
